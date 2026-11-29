@@ -1,7 +1,7 @@
 /* Cartes des artistes : nom lisible sur mobile, sans écrasement ni ligne unique imposée. */
 .carte-artiste h3 {
-  font-size: clamp(1.5rem, 7vw, 2.5rem);
+  font-size: clamp(1.5rem, 5vw, 1.75rem);
   line-height: 1.1;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }

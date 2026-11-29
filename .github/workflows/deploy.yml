@@ -1,25 +1,50 @@
-# Déploiement du thème sur le WordPress du groupe.
-# Désactivé tant que la variable DEPLOY_ENABLED n'est pas à "true" (séance 4).
+# Déploiement du thème sur le WordPress du groupe (hébergement OVH, offre Perso, par SFTP).
+# À chaque fusion dans main qui touche le thème, un robot de GitHub copie theme/festival-child/ sur le serveur.
+# Désactivé tant que la variable DEPLOY_ENABLED ne vaut pas "true".
+# Les accès au serveur sont des secrets de l'environnement « production », réservé à la branche main :
+# DEPLOY_HOST, DEPLOY_USER, DEPLOY_PASSWORD, DEPLOY_PATH (variable facultative : DEPLOY_PORT, 22 par défaut).
 name: Déployer le thème
 on:
   push:
     branches: [main]
     paths: ["theme/**"]
+  workflow_dispatch:
+
+# Les fusions rapprochées font la queue : un déploiement attend la fin du précédent.
+concurrency:
+  group: deploiement-theme
+  cancel-in-progress: false
+
 jobs:
   deploy:
     if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
+    environment: production
     steps:
-      - uses: actions/checkout@v4
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
       - name: Écrire la version déployée
         run: echo "${GITHUB_SHA::7}" > theme/festival-child/version.txt
+
+      - name: Vérifier le dossier de destination
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          case "$DEPLOY_PATH" in
+            */wp-content/themes/festival-child) echo "Destination : le dossier du thème festival-child." ;;
+            *) echo "DEPLOY_PATH doit se terminer par /wp-content/themes/festival-child : déploiement arrêté."; exit 1 ;;
+          esac
+
       - name: Copier le thème sur le serveur
         env:
-          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
         run: |
-          mkdir -p ~/.ssh
-          echo "$SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
-          rsync -az --delete theme/festival-child/ \
-            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}/"
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+          lftp --env-password -u "$DEPLOY_USER" -p "$DEPLOY_PORT" \
+            -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 30; mirror --reverse --delete --verbose=1 theme/festival-child/ $DEPLOY_PATH/; bye" \
+            "sftp://$DEPLOY_HOST"
