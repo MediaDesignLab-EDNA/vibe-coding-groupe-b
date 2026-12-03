@@ -13,13 +13,13 @@
 }
 
 /* Titre Programme : icône décorative à droite. */
-.programme-titre {
+h2#programme {
   display: flex;
   align-items: center;
   gap: 0.5em;
 }
 
-.programme-titre::after {
+h2#programme::after {
   content: "🌙";
   font-size: 0.8em;
   line-height: 1;
