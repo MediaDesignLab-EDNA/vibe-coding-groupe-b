@@ -1,5 +1,5 @@
-/* Visuels des artistes : un bandeau bas, de la même hauteur pour toutes les cartes. */
+/* Visuels des artistes : toute la largeur de la carte, sans déformer l'image. */
 .carte-artiste img {
   width: 100%;
-  height: 80px;
+  height: auto;
 }
