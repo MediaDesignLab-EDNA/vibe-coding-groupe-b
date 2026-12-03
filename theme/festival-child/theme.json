@@ -18,7 +18,20 @@
     },
     "elements": {
       "link": { "color": { "text": "var(--wp--preset--color--accent)" } },
-      "h1": { "typography": { "fontSize": "clamp(2.25rem, 12vw, 6rem)", "lineHeight": "1.1" } }
+      "h1": {
+        "color": { "text": "var(--wp--preset--color--accent)" },
+        "typography": { "fontSize": "clamp(2.25rem, 12vw, 6rem)", "lineHeight": "1.1" }
+      },
+      "h2": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "h3": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "h4": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "h5": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "h6": { "color": { "text": "var(--wp--preset--color--accent)" } }
+    },
+    "blocks": {
+      "core/heading": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "core/post-title": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "core/query-title": { "color": { "text": "var(--wp--preset--color--accent)" } }
     }
   }
 }
