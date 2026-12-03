@@ -11,3 +11,16 @@
 .programme h3 {
   color: var(--wp--preset--color--accent);
 }
+
+/* Titre Programme : icône décorative à droite. */
+.programme-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.programme-titre::after {
+  content: "🌙";
+  font-size: 0.8em;
+  line-height: 1;
+}
