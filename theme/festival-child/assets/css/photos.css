@@ -1,5 +1,14 @@
-/* Visuels des artistes : toute la largeur de la carte, sans déformer l'image. */
+/* Visuels des artistes : cadrage carré aux coins arrondis, sans déformation. */
+.carte-artiste figure {
+  margin: 0 0 1rem;
+}
+
 .carte-artiste img {
   width: 100%;
+  aspect-ratio: 1;
   height: auto;
+  display: block;
+  border: 3px solid var(--wp--preset--color--accent);
+  border-radius: 20%;
+  object-fit: cover;
 }
