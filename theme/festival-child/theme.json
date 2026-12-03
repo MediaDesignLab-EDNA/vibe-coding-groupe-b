@@ -27,6 +27,11 @@
       "h4": { "color": { "text": "var(--wp--preset--color--accent)" } },
       "h5": { "color": { "text": "var(--wp--preset--color--accent)" } },
       "h6": { "color": { "text": "var(--wp--preset--color--accent)" } }
+    },
+    "blocks": {
+      "core/heading": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "core/post-title": { "color": { "text": "var(--wp--preset--color--accent)" } },
+      "core/query-title": { "color": { "text": "var(--wp--preset--color--accent)" } }
     }
   }
 }
