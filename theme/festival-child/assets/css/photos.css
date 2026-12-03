@@ -1,4 +1,4 @@
-/* Visuels des artistes : cadrage carré aux coins arrondis, sans déformation. */
+/* Visuels des artistes : cadrage rond centré, sans déformation. */
 .carte-artiste figure {
   margin: 0 0 1rem;
 }
@@ -9,6 +9,8 @@
   height: auto;
   display: block;
   border: 3px solid var(--wp--preset--color--accent);
-  border-radius: 20%;
+  border-radius: 50%;
   object-fit: cover;
+  object-position: center;
 }
+
