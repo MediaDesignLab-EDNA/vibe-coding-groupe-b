@@ -28,3 +28,15 @@
 .wp-block-navigation .wp-block-page-list {
   gap: 0.5em 2em;
 }
+
+/* Page courante : fond blanc et texte bleu foncé, pour tous les écrans. */
+.wp-block-navigation .current-menu-item > a,
+.wp-block-navigation .current_page_item > a,
+.wp-block-navigation a[aria-current="page"] {
+  background: var(--wp--preset--color--contrast);
+  color: var(--wp--preset--color--base);
+  padding: 0.45em 0.75em;
+  border-radius: 0;
+  font-weight: 700;
+  text-decoration: none;
+}
