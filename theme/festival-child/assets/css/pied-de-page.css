@@ -17,3 +17,33 @@
   color: var(--wp--preset--color--accent);
   font-weight: 700;
 }
+
+@media (max-width: 600px) {
+  .pied-de-page {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .pied-de-page .wp-block-page-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 1.25rem 0;
+  }
+
+  .pied-de-page .wp-block-page-list li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pied-de-page .wp-block-page-list a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pied-de-page .has-small-font-size {
+    margin-top: 1.25rem;
+  }
+}
