@@ -1,7 +1,8 @@
-/* Cartes des artistes : nom lisible sur mobile, sans écrasement ni ligne unique imposée. */
+/* Cartes des artistes : noms lisibles, en majuscules, sans écrasement sur mobile. */
 .carte-artiste h3 {
   font-size: clamp(1.5rem, 5vw, 1.75rem);
   line-height: 1.1;
   white-space: normal;
   overflow-wrap: break-word;
+  text-transform: uppercase;
 }
